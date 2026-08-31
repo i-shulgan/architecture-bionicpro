@@ -1,2 +1,16 @@
-/postgres-keycloak-data
+/postgres-keycloak-data/
 2024__yandex-architecture-sso.code-workspace
+.local/
+.env
+.env.*
+!.env.example
+**/node_modules/
+**/build/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.runtime/
+artifacts/
+*.pyc
+.DS_Store
