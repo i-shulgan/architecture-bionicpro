@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.8.4">
+  <diagram id="Задание 2 — отчёты и ETL" name="Задание 2 — отчёты и ETL">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1800" pageHeight="1200">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="regional" value="Один регион: персональные данные, IAM, источники, ETL и OLAP остаются в стране" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;spacing=18;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;verticalAlign=top;align=left;fillOpacity=15;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="60" width="1730" height="930" as="geometry" />
+        </mxCell>
+        <mxCell id="oltp" value="OLTP / извлечение ограниченного периода, без аналитических JOIN" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;spacing=18;fillColor=#d5e8d4;strokeColor=#6c8ebf;dashed=1;verticalAlign=top;align=left;fillOpacity=15;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="50" y="340" width="620" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="olap" value="OLAP / пакетное вычисление и готовая пользовательская витрина" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;spacing=18;fillColor=#e1d5e7;strokeColor=#6c8ebf;dashed=1;verticalAlign=top;align=left;fillOpacity=15;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="340" width="990" height="560" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="Приложение для донастройки протеза" c4Type="Container" c4Technology="Android / iOS; demo React" c4Description="В demo — существующий React UI: дата UTC, просмотр, скачать JSON. Android — отдельный клиент." label="&lt;div style=&quot;white-space:normal;overflow-wrap:anywhere;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-size:16px;font-weight:bold;&quot;&gt;%c4Name%&lt;/div&gt;&lt;div style=&quot;font-size:11px;&quot;&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;font-size:11px;margin-top:10px;&quot;&gt;%c4Description%&lt;/div&gt;&lt;/div&gt;" id="Lhtp9tOnbV0N8Cz71-gY-20" tooltip="Приложение для донастройки протеза">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];spacing=12;overflow=visible;" parent="1" vertex="1">
+            <mxGeometry x="60" y="130" width="270" height="150" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="API" c4Type="Container" c4Technology="Go / net/http" c4Description="GET /reports&lt;br&gt;period=YYYY-MM-DD&lt;br&gt;sub из проверенного токена.&lt;br&gt;Только свой отчёт; без JOIN / GROUP BY." label="&lt;div style=&quot;white-space:normal;overflow-wrap:anywhere;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-size:16px;font-weight:bold;&quot;&gt;%c4Name%&lt;/div&gt;&lt;div style=&quot;font-size:11px;&quot;&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;font-size:11px;margin-top:10px;&quot;&gt;%c4Description%&lt;/div&gt;&lt;/div&gt;" id="Lhtp9tOnbV0N8Cz71-gY-17" tooltip="API">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];spacing=12;overflow=visible;" parent="1" vertex="1">
+            <mxGeometry x="740" y="130" width="270" height="160" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="keycloak" value="&lt;b&gt;Локальный Keycloak&lt;/b&gt;&lt;br&gt;[Container / OIDC]&lt;br&gt;PKCE S256; local JWT&lt;br&gt;JWKS: подпись + iss/aud/exp/claims" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;spacing=10;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="1330" y="130" width="320" height="150" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="CRM" c4Type="Container" c4Technology="Битрикс24 (исходная система)" c4Description="Источник сведений о владельцах протезов. Интеграция Битрикс24 в учебном коде заменена SQL-источником." label="&lt;div style=&quot;white-space:normal;overflow-wrap:anywhere;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-size:16px;font-weight:bold;&quot;&gt;%c4Name%&lt;/div&gt;&lt;div style=&quot;font-size:11px;&quot;&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;font-size:11px;margin-top:10px;&quot;&gt;%c4Description%&lt;/div&gt;&lt;/div&gt;" id="-s9W17W-NFw-Ta7AQgpa-16" tooltip="CRM">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];spacing=12;overflow=visible;" parent="1" vertex="1">
+            <mxGeometry x="80" y="420" width="270" height="150" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="CRM DB" c4Type="Container" c4Technology="PostgreSQL demo" c4Description="device_ownership: device → local sub, интервалы владения. Учебная схема." label="&lt;div style=&quot;white-space:normal;overflow-wrap:anywhere;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-size:16px;font-weight:bold;&quot;&gt;%c4Name%&lt;/div&gt;&lt;div style=&quot;font-size:11px;&quot;&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;font-size:11px;margin-top:10px;&quot;&gt;%c4Description%&lt;/div&gt;&lt;/div&gt;" id="-s9W17W-NFw-Ta7AQgpa-17" tooltip="CRM DB">
+          <mxCell style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#23A2D9;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;metaEdit=1;points=[[0.5,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.5,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];resizable=1;spacing=12;overflow=visible;" parent="1" vertex="1">
+            <mxGeometry x="80" y="700" width="270" height="150" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="База данных" c4Type="Container" c4Technology="PostgreSQL / telemetry" c4Description="events: device, UTC time, movement, latency, battery. Только range scan по времени." label="&lt;div style=&quot;white-space:normal;overflow-wrap:anywhere;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-size:16px;font-weight:bold;&quot;&gt;%c4Name%&lt;/div&gt;&lt;div style=&quot;font-size:11px;&quot;&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;font-size:11px;margin-top:10px;&quot;&gt;%c4Description%&lt;/div&gt;&lt;/div&gt;" id="Lhtp9tOnbV0N8Cz71-gY-12" tooltip="База данных">
+          <mxCell style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#23A2D9;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;metaEdit=1;points=[[0.5,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.5,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];resizable=1;spacing=12;overflow=visible;" parent="1" vertex="1">
+            <mxGeometry x="380" y="700" width="270" height="150" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="airflow" value="&lt;b&gt;Apache Airflow&lt;/b&gt;&lt;br&gt;[Container / batch ETL]&lt;br&gt;@daily, 00:00 UTC за предыдущие сутки.&lt;br&gt;Extract CRM + events → join по владению на момент события → aggregate по sub.&lt;br&gt;Retries; max_active_runs=1; XCom без данных." style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;spacing=10;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="760" y="490" width="360" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="clickhouse" value="&lt;b&gt;ClickHouse / пользовательская витрина&lt;/b&gt;&lt;br&gt;[Container / MergeTree]&lt;br&gt;user_reports: period, user_id, payload, generated_at.&lt;br&gt;ORDER BY (user_id, period)&lt;br&gt;PARTITION BY toYYYYMMDD(period)&lt;br&gt;user_id=&quot;&quot; — обработанный период." style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;spacing=10;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="1320" y="420" width="340" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="stage" value="&lt;b&gt;user_reports_stage&lt;/b&gt;&lt;br&gt;[Table / ClickHouse]&lt;br&gt;Полный snapshot суток + completion marker.&lt;br&gt;REPLACE PARTITION — атомарная публикация.&lt;br&gt;Повтор запуска не добавляет дублей." style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;spacing=10;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="1320" y="730" width="340" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="e-14" value="&lt;div style=&quot;width:150px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;HTTPS GET /reports + local Bearer; JSON&lt;/div&gt;" source="Lhtp9tOnbV0N8Cz71-gY-20" target="Lhtp9tOnbV0N8Cz71-gY-17" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;whiteSpace=wrap;labelWidth=150;">
+          <mxGeometry relative="1" y="-16" as="geometry" />
+        </mxCell>
+        <mxCell id="e-15" value="&lt;div style=&quot;width:150px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;HTTPS / JWKS; проверка личности&lt;/div&gt;" source="Lhtp9tOnbV0N8Cz71-gY-17" target="keycloak" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;whiteSpace=wrap;labelWidth=150;">
+          <mxGeometry relative="1" y="-16" as="geometry" />
+        </mxCell>
+        <mxCell id="e-16" value="&lt;div style=&quot;width:150px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;OIDC Authorization Code + PKCE S256&lt;/div&gt;" source="Lhtp9tOnbV0N8Cz71-gY-20" target="keycloak" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0.5;entryY=0;whiteSpace=wrap;labelWidth=150;">
+          <mxGeometry relative="1" y="16" as="geometry">
+            <Array as="points">
+              <mxPoint x="195" y="100" />
+              <mxPoint x="1490" y="100" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-17" value="&lt;div style=&quot;width:150px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;SQL / штатная CRM запись&lt;/div&gt;" source="-s9W17W-NFw-Ta7AQgpa-16" target="-s9W17W-NFw-Ta7AQgpa-17" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;whiteSpace=wrap;labelWidth=150;">
+          <mxGeometry relative="1" y="-16" as="geometry" />
+        </mxCell>
+        <mxCell id="e-18" value="&lt;div style=&quot;width:150px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;SQL/TLS SELECT&lt;br&gt;владение протезами&lt;/div&gt;" source="-s9W17W-NFw-Ta7AQgpa-17" target="airflow" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.85;exitY=0;entryX=0;entryY=0.4;whiteSpace=wrap;labelWidth=150;">
+          <mxGeometry relative="1" y="-16" as="geometry">
+            <Array as="points">
+              <mxPoint x="310" y="625" />
+              <mxPoint x="670" y="625" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-19" value="&lt;div style=&quot;width:90px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;SQL/TLS&lt;br&gt;range scan&lt;br&gt;server cursor&lt;/div&gt;" source="Lhtp9tOnbV0N8Cz71-gY-12" target="airflow" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;whiteSpace=wrap;labelWidth=90;">
+          <mxGeometry relative="1" y="-16" as="geometry" />
+        </mxCell>
+        <mxCell id="e-20" value="&lt;div style=&quot;width:150px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;HTTPS INSERT готового snapshot&lt;/div&gt;" source="airflow" target="stage" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;whiteSpace=wrap;labelWidth=150;">
+          <mxGeometry relative="1" y="-16" as="geometry" />
+        </mxCell>
+        <mxCell id="e-21" value="&lt;div style=&quot;width:150px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;REPLACE PARTITION&lt;br&gt;атомарно: данные + marker&lt;/div&gt;" source="stage" target="clickhouse" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;whiteSpace=wrap;labelWidth=150;">
+          <mxGeometry relative="1" y="-16" as="geometry" />
+        </mxCell>
+        <mxCell id="e-22" value="&lt;div style=&quot;width:150px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;HTTPS SELECT / read-only&lt;br&gt;period + sub + marker&lt;br&gt;LIMIT 2&lt;/div&gt;" source="Lhtp9tOnbV0N8Cz71-gY-17" target="clickhouse" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0;entryY=0.1;whiteSpace=wrap;labelWidth=150;">
+          <mxGeometry relative="1" y="22" as="geometry">
+            <Array as="points">
+              <mxPoint x="875" y="315" />
+              <mxPoint x="1260" y="315" />
+              <mxPoint x="1260" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Нет marker → 409 pending. Marker есть, пользователя нет → 200 no_data. Готовый отчёт → 200 ready. ClickHouse недоступен → 503.&lt;br&gt;Тяжёлая аналитика выполняется только в Airflow; PostgreSQL обслуживает ограниченные SELECT." style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;spacing=10;fillColor=#fff2cc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="50" y="1020" width="1650" height="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
