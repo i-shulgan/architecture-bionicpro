@@ -1,5 +1,32 @@
 name: ${COMPOSE_PROJECT_NAME:-bionicpro_sprint9}
 
+x-airflow-env: &airflow-env
+  AIRFLOW__CORE__EXECUTOR: LocalExecutor
+  AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${AIRFLOW_DB_PASSWORD:?run setup_dev.py}@airflow-db/airflow
+  AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY:?run setup_dev.py}
+  AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_WEBSERVER_SECRET:?run setup_dev.py}
+  AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+  AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
+  AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: 'true'
+  AIRFLOW__WEBSERVER__EXPOSE_CONFIG: 'false'
+  AIRFLOW__WEBSERVER__WARN_DEPLOYMENT_EXPOSURE: 'false'
+  SOURCE_READER_PASSWORD: ${SOURCE_READER_PASSWORD:?run setup_dev.py}
+  CLICKHOUSE_ETL_PASSWORD: ${CLICKHOUSE_ETL_PASSWORD:?run setup_dev.py}
+  PYTHONPATH: /opt/airflow/dags
+
+x-airflow: &airflow
+  build: ./airflow
+  environment: *airflow-env
+  volumes:
+    - airflow-logs:/opt/airflow/logs
+  depends_on:
+    airflow-init:
+      condition: service_completed_successfully
+    sources:
+      condition: service_healthy
+    clickhouse:
+      condition: service_healthy
+
 services:
   keycloak_db:
     image: postgres:16.9-alpine
@@ -39,6 +66,40 @@ services:
       start_period: 60s
       retries: 20
 
+  sources:
+    image: postgres:16.9-alpine
+    environment:
+      POSTGRES_PASSWORD: ${SOURCE_DB_PASSWORD:?run setup_dev.py}
+      SOURCE_READER_PASSWORD: ${SOURCE_READER_PASSWORD:?run setup_dev.py}
+    volumes:
+      - sources-data:/var/lib/postgresql/data
+      - ./sources/001-init.sh:/docker-entrypoint-initdb.d/001-init.sh:ro
+      - ./sources:/seed:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d telemetry']
+      interval: 5s
+      retries: 20
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.3.6.56
+    environment:
+      CLICKHOUSE_USER: bootstrap
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_ADMIN_PASSWORD:?run setup_dev.py}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: '1'
+      CLICKHOUSE_ETL_PASSWORD: ${CLICKHOUSE_ETL_PASSWORD:?run setup_dev.py}
+      CLICKHOUSE_API_PASSWORD: ${CLICKHOUSE_API_PASSWORD:?run setup_dev.py}
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - ./clickhouse/001-reports.sql:/docker-entrypoint-initdb.d/001-reports.sql:ro
+      - ./clickhouse/users.xml:/etc/clickhouse-server/users.d/reports.xml:ro
+    healthcheck:
+      test: [CMD-SHELL, 'clickhouse-client --user bootstrap --password "$${CLICKHOUSE_PASSWORD}" --query "SELECT 1 FROM reports.user_reports LIMIT 1"']
+      interval: 10s
+      start_period: 20s
+      retries: 20
+    ulimits:
+      nofile: {soft: 262144, hard: 262144}
+
   frontend:
     build: ./frontend
     ports:
@@ -48,5 +109,55 @@ services:
       interval: 10s
       retries: 10
 
+  airflow-db:
+    image: postgres:16.9-alpine
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_DB: airflow
+      POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD:?run setup_dev.py}
+    volumes:
+      - airflow-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U airflow -d airflow']
+      interval: 5s
+      retries: 20
+
+  airflow-init:
+    build: ./airflow
+    environment:
+      <<: *airflow-env
+      _AIRFLOW_DB_MIGRATE: 'true'
+      _AIRFLOW_WWW_USER_CREATE: 'true'
+      _AIRFLOW_WWW_USER_USERNAME: admin
+      _AIRFLOW_WWW_USER_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:?run setup_dev.py}
+    command: version
+    depends_on:
+      airflow-db:
+        condition: service_healthy
+
+  airflow-webserver:
+    <<: *airflow
+    command: webserver
+    ports:
+      - '127.0.0.1:8081:8080'
+    healthcheck:
+      test: [CMD, curl, --fail, http://localhost:8080/health]
+      interval: 15s
+      start_period: 40s
+      retries: 10
+
+  airflow-scheduler:
+    <<: *airflow
+    command: scheduler
+    healthcheck:
+      test: [CMD, curl, --fail, http://localhost:8974/health]
+      interval: 15s
+      start_period: 40s
+      retries: 10
+
 volumes:
   keycloak-data:
+  sources-data:
+  clickhouse-data:
+  airflow-data:
+  airflow-logs:

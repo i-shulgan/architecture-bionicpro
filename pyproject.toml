@@ -1,0 +1,7 @@
+[tool.pytest.ini_options]
+pythonpath = ["airflow/dags"]
+testpaths = ["airflow/tests"]
+
+[tool.ruff]
+line-length = 110
+exclude = [".local", "frontend", ".runtime"]
