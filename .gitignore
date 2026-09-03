@@ -14,3 +14,6 @@
 artifacts/
 *.pyc
 .DS_Store
+
+/backend/reports-api
+/backend/coverage.out

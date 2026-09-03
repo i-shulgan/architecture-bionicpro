@@ -100,10 +100,29 @@ services:
     ulimits:
       nofile: {soft: 262144, hard: 262144}
 
+  backend:
+    build: ./backend
+    environment:
+      JWT_ISSUER: http://localhost:8080/realms/reports-realm
+      JWT_JWKS_URL: http://keycloak:8080/realms/reports-realm/protocol/openid-connect/certs
+      CLICKHOUSE_API_PASSWORD: ${CLICKHOUSE_API_PASSWORD:?run setup_dev.py}
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, /reports-api, -healthcheck]
+      interval: 10s
+      retries: 10
+
   frontend:
     build: ./frontend
     ports:
       - '127.0.0.1:3000:3000'
+    depends_on:
+      backend:
+        condition: service_healthy
     healthcheck:
       test: [CMD, wget, -q, --spider, http://127.0.0.1:3000/]
       interval: 10s
