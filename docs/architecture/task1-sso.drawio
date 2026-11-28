@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.8.4">
+  <diagram id="Задание 1 — региональный SSO" name="Задание 1 — региональный SSO">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1800" pageHeight="1200">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ru" value="Россия: самостоятельный deployment BionicPRO / граница доверия" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;spacing=18;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;verticalAlign=top;align=left;fillOpacity=15;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="380" y="80" width="980" height="760" as="geometry" />
+        </mxCell>
+        <mxCell id="de" value="Германия: отдельный deployment / без репликации данных в РФ" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;spacing=18;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;verticalAlign=top;align=left;fillOpacity=15;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="1390" y="80" width="360" height="760" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="Пилот протеза" c4Type="Person" c4Description="Использует региональный адрес приложения" label="&lt;div style=&quot;white-space:normal;overflow-wrap:anywhere;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-size:16px;font-weight:bold;&quot;&gt;%c4Name%&lt;/div&gt;&lt;div style=&quot;font-size:11px;&quot;&gt;[%c4Type%]&lt;/div&gt;&lt;div style=&quot;font-size:11px;margin-top:10px;&quot;&gt;%c4Description%&lt;/div&gt;&lt;/div&gt;" id="Lhtp9tOnbV0N8Cz71-gY-2" tooltip="Пилот протеза">
+          <mxCell style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#6C6477;strokeColor=#4D4D4D;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;metaEdit=1;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];resizable=1;spacing=12;overflow=visible;" parent="1" vertex="1">
+            <mxGeometry x="40" y="120" width="270" height="150" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="frontend" value="&lt;b&gt;Frontend / React SPA&lt;/b&gt;&lt;br&gt;[Container]&lt;br&gt;Локальные access / refresh — только память JS.&lt;br&gt;Никаких токенов внешнего IdP." style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;spacing=10;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="40" y="410" width="280" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="keycloak-ru" value="&lt;b&gt;Локальный Keycloak RU&lt;/b&gt;&lt;br&gt;[Container / IAM + broker]&lt;br&gt;Access: 180 s; refresh rotation.&lt;br&gt;Связь (IdP alias, external sub) → local sub.&lt;br&gt;Роли назначаются локально." style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;spacing=10;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="570" y="370" width="330" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="idp-ru" value="&lt;b&gt;Внешний IdP RU&lt;/b&gt;&lt;br&gt;[External system / OIDC]&lt;br&gt;Учётные данные граждан РФ.&lt;br&gt;code → tokens только backchannel." style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;spacing=10;fillColor=#fff2cc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="570" y="130" width="330" height="140" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="API" c4Type="Container" c4Technology="Go / HTTPS" c4Description="JWT: RS256, issuer, audience, exp, iat, azp, typ, sub; роль prothetic_user" label="&lt;div style=&quot;white-space:normal;overflow-wrap:anywhere;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-size:16px;font-weight:bold;&quot;&gt;%c4Name%&lt;/div&gt;&lt;div style=&quot;font-size:11px;&quot;&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;font-size:11px;margin-top:10px;&quot;&gt;%c4Description%&lt;/div&gt;&lt;/div&gt;" id="Lhtp9tOnbV0N8Cz71-gY-17" tooltip="API">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];spacing=12;overflow=visible;" parent="1" vertex="1">
+            <mxGeometry x="1020" y="390" width="270" height="150" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="База данных" c4Type="Container" c4Technology="PostgreSQL / ClickHouse" c4Description="Медицинские данные / телеметрия РФ. ClickHouse и резервные копии также в РФ." label="&lt;div style=&quot;white-space:normal;overflow-wrap:anywhere;line-height:1.25;&quot;&gt;&lt;div style=&quot;font-size:16px;font-weight:bold;&quot;&gt;%c4Name%&lt;/div&gt;&lt;div style=&quot;font-size:11px;&quot;&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;font-size:11px;margin-top:10px;&quot;&gt;%c4Description%&lt;/div&gt;&lt;/div&gt;" id="Lhtp9tOnbV0N8Cz71-gY-12" tooltip="База данных">
+          <mxCell style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#23A2D9;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;metaEdit=1;points=[[0.5,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.5,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];resizable=1;spacing=12;overflow=visible;" parent="1" vertex="1">
+            <mxGeometry x="1020" y="650" width="270" height="150" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="iam-db-ru" value="&lt;b&gt;IAM PostgreSQL RU&lt;/b&gt;&lt;br&gt;Локальные личности, связи и сессии.&lt;br&gt;External token storage OFF; токены IdP отбрасываются.&lt;br&gt;Secrets: серверный secret manager." style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;spacing=10;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="570" y="650" width="330" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="idp-de" value="&lt;b&gt;Внешний IdP DE&lt;/b&gt;&lt;br&gt;[External system / OIDC]&lt;br&gt;Локальные учётные данные DE" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;spacing=10;fillColor=#fff2cc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="1430" y="160" width="280" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="kc-de" value="&lt;b&gt;Keycloak DE + IAM DB DE&lt;/b&gt;&lt;br&gt;Тот же принцип SSO, отдельный issuer.&lt;br&gt;Связи и роли только внутри DE." style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;spacing=10;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="1430" y="390" width="280" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="data-de" value="&lt;b&gt;API / CRM / медицинские БД / OLAP DE&lt;/b&gt;&lt;br&gt;Региональная копия приложения.&lt;br&gt;Нет общего хранилища пациентов." style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;spacing=10;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="1430" y="650" width="280" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="e-14" value="&lt;div style=&quot;width:150px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;HTTPS / UI&lt;/div&gt;" source="Lhtp9tOnbV0N8Cz71-gY-2" target="frontend" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;whiteSpace=wrap;labelWidth=150;">
+          <mxGeometry relative="1" y="-16" as="geometry" />
+        </mxCell>
+        <mxCell id="e-15" value="&lt;div style=&quot;width:150px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;OIDC + PKCE S256&lt;br&gt;state / nonce / challenge&lt;br&gt;code ↔ verifier → local tokens&lt;/div&gt;" source="frontend" target="keycloak-ru" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;whiteSpace=wrap;labelWidth=150;">
+          <mxGeometry relative="1" y="-16" as="geometry" />
+        </mxCell>
+        <mxCell id="e-16" value="&lt;div style=&quot;width:150px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;OIDC redirect + state;&lt;br&gt;HTTPS backchannel code exchange&lt;/div&gt;" source="keycloak-ru" target="idp-ru" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;whiteSpace=wrap;labelWidth=150;">
+          <mxGeometry relative="1" y="-16" as="geometry">
+            <mxPoint x="0" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-17" value="&lt;div style=&quot;width:150px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;SQL/TLS: identity federation + sessions&lt;/div&gt;" source="keycloak-ru" target="iam-db-ru" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;whiteSpace=wrap;labelWidth=150;">
+          <mxGeometry relative="1" y="-16" as="geometry" />
+        </mxCell>
+        <mxCell id="e-18" value="&lt;div style=&quot;width:150px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;HTTPS / Bearer&lt;br&gt;LOCAL access token&lt;/div&gt;" source="frontend" target="Lhtp9tOnbV0N8Cz71-gY-17" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.25;entryX=0.5;entryY=0;whiteSpace=wrap;labelWidth=150;">
+          <mxGeometry relative="1" y="-16" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="455" />
+              <mxPoint x="350" y="290" />
+              <mxPoint x="1155" y="290" />
+            </Array>
+            <mxPoint x="320" y="-35" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-19" value="&lt;div style=&quot;width:90px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;HTTPS / JWKS&lt;br&gt;cache 5 min&lt;/div&gt;" source="Lhtp9tOnbV0N8Cz71-gY-17" target="keycloak-ru" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;whiteSpace=wrap;labelWidth=90;">
+          <mxGeometry relative="1" y="-16" as="geometry" />
+        </mxCell>
+        <mxCell id="e-20" value="&lt;div style=&quot;width:150px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;SQL/TLS; региональные данные&lt;/div&gt;" source="Lhtp9tOnbV0N8Cz71-gY-17" target="Lhtp9tOnbV0N8Cz71-gY-12" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;whiteSpace=wrap;labelWidth=150;">
+          <mxGeometry relative="1" y="-16" as="geometry" />
+        </mxCell>
+        <mxCell id="e-21" value="&lt;div style=&quot;width:150px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;OIDC / HTTPS; внешние токены серверу&lt;/div&gt;" source="kc-de" target="idp-de" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;whiteSpace=wrap;labelWidth=150;">
+          <mxGeometry relative="1" y="-16" as="geometry" />
+        </mxCell>
+        <mxCell id="e-22" value="&lt;div style=&quot;width:150px;background-color:#ffffff;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;box-sizing:border-box&quot;&gt;HTTPS / local DE issuer + JWKS&lt;/div&gt;" source="data-de" target="kc-de" parent="1" edge="1" style="edgeStyle=none;rounded=0;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;whiteSpace=wrap;labelWidth=150;">
+          <mxGeometry relative="1" y="-16" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="SSO унифицирован внутри регионального realm; другие сервисы — отдельные OIDC clients с тем же IAM. Выбор региона до входа, без определения страны по непроверенному JWT.&lt;br&gt;HTTPS/TLS — целевая архитектура. Compose: HTTP только на localhost и закрытой Docker-сети. DE и внешние IdP — концептуальная конфигурация; demo запускает RU. PKCE не заменяет проверку доступа API." style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;spacing=10;fillColor=#fff2cc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="40" y="890" width="1710" height="110" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,17 @@
+<clickhouse>
+  <users>
+    <reports_etl>
+      <password from_env="CLICKHOUSE_ETL_PASSWORD"/>
+      <networks><ip>::/0</ip></networks>
+      <profile>default</profile><quota>default</quota>
+      <grants><query>GRANT SELECT, INSERT, ALTER, TRUNCATE ON reports.*</query></grants>
+    </reports_etl>
+    <reports_api>
+      <password from_env="CLICKHOUSE_API_PASSWORD"/>
+      <networks><ip>::/0</ip></networks>
+      <profile>report_reader</profile><quota>default</quota>
+      <grants><query>GRANT SELECT ON reports.user_reports</query></grants>
+    </reports_api>
+  </users>
+  <profiles><report_reader><readonly>1</readonly><max_execution_time>10</max_execution_time></report_reader></profiles>
+</clickhouse>
